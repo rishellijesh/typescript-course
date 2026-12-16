@@ -1,0 +1,71 @@
+# Publishes one new lesson a day and deploys the site.
+# A push made with GITHUB_TOKEN does not trigger another workflow, so this
+# same job deploys GitHub Pages after it commits the unlock.
+
+name: Daily lesson
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 14:00 UTC. GitHub may start a scheduled run later than the clock time.
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      unlock:
+        description: Unlock the next lesson before deploying
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Unlock the next lesson
+        id: unlock
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.unlock)
+        run: node scripts/unlock.mjs
+
+      - name: Build the site
+        run: node scripts/build.mjs
+
+      - name: Commit and push the unlock
+        if: steps.unlock.outputs.changed == 'true'
+        env:
+          GIT_AUTHOR_NAME: rishellijesh
+          GIT_AUTHOR_EMAIL: 216501742+rishellijesh@users.noreply.github.com
+          GIT_COMMITTER_NAME: rishellijesh
+          GIT_COMMITTER_EMAIL: 216501742+rishellijesh@users.noreply.github.com
+        run: |
+          git config user.name "$GIT_AUTHOR_NAME"
+          git config user.email "$GIT_AUTHOR_EMAIL"
+          git add course.json
+          git commit -F .git/unlock-message.txt
+          git push origin HEAD
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

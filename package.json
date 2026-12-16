@@ -1,0 +1,13 @@
+{
+  "name": "typescript-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-snippets.mjs",
+    "test": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
