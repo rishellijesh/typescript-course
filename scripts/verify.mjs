@@ -27,7 +27,8 @@ function main() {
   const last = planUnlock({ unlockedThrough: 90, totalDays: 90 });
   assert(!last.changed && last.day === 90, "unlock should stop at day 90");
   const course = JSON.parse(fs.readFileSync(path.join(root, "course.json"), "utf8"));
-  assert(course.unlockedThrough === 1, "verify must not change course.json");
+  const unlockedThrough = Number(course.unlockedThrough);
+  assert(unlockedThrough >= 1 && unlockedThrough <= 90, "unlockedThrough is out of range");
 
   const check = spawnSync(process.execPath, ["scripts/check-snippets.mjs"], {
     cwd: root,
@@ -51,13 +52,20 @@ function main() {
   }
   process.stdout.write(build.stdout);
 
+  const after = JSON.parse(fs.readFileSync(path.join(root, "course.json"), "utf8"));
+  assert(after.unlockedThrough === unlockedThrough, "verify must not change course.json");
   const index = fs.readFileSync(path.join(root, "dist", "index.html"), "utf8");
   const day1 = fs.readFileSync(path.join(root, "dist", "day", "01.html"), "utf8");
-  const day2 = fs.readFileSync(path.join(root, "dist", "day", "02.html"), "utf8");
+  const practice = fs.readFileSync(path.join(root, "dist", "practice.html"), "utf8");
+  const lockedDay = String(unlockedThrough + 1).padStart(2, "0");
+  const locked = fs.readFileSync(path.join(root, "dist", "day", `${lockedDay}.html`), "utf8");
   assert(day1.includes("<pre>"), "day 1 should publish code");
-  assert(!day2.includes("<pre>"), "day 2 should stay locked");
-  assert(day2.includes("is-locked-page"), "day 2 should explain that it is locked");
+  assert(!locked.includes("<pre>"), `day ${unlockedThrough + 1} should stay locked`);
+  assert(locked.includes("is-locked-page"), "the next lesson should explain that it is locked");
   assert(index.includes("TypeScript, slowly"), "index should render");
+  assert(index.includes("practice.html"), "the index should link to practice");
+  assert(practice.includes("Multiple choice"), "practice page should render");
+  assert(practice.includes("any and unknown"), "practice page should include an interview question");
   assert((index.match(/data-day="/g) || []).length === 90, "index should list 90 days");
 
   const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;

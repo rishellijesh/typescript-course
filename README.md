@@ -4,6 +4,10 @@ A ninety-day TypeScript course for someone who already programs, especially in J
 
 One lesson is a small slice: an explanation in original words, a few programs, and an exercise with a hint and an answer. The pace is meant for about three months, not a weekend crash course. Day 1 is open as soon as the site is published. Each day after that, one more lesson opens.
 
+## Practice
+
+The [practice page](https://rishellijesh.github.io/typescript-course/practice.html) has three checks you can use at any time: multiple choice, short coding answers, and interview questions. The interview prompts are the ones hiring loops actually ask (any versus unknown, structural typing, erasure, generics, discriminated unions). The wording is original. Scores stay in the browser.
+
 ## Study
 
 Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Checkmarks are stored in your browser only. Clearing the site data, or switching browsers, clears them.

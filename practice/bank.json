@@ -1,0 +1,231 @@
+{
+  "mcq": [
+    {
+      "id": "mcq-emit",
+      "prompt": "What does a browser run after tsc has finished?",
+      "choices": [
+        "The original .ts file, types included",
+        "Ordinary JavaScript, with the types removed",
+        "A bytecode file, like a Java .class",
+        "Nothing, unless you also start a type-checking server"
+      ],
+      "answer": 1,
+      "why": "TypeScript checks the file and emits JavaScript. The types are erased. Browsers and Node run that JavaScript."
+    },
+    {
+      "id": "mcq-eq",
+      "prompt": "You write 1 === \"1\". What does TypeScript 7, with strict on, do?",
+      "choices": [
+        "It treats the comparison as true",
+        "It converts the string to a number and compares",
+        "It reports an error because a number and a string never overlap under ===",
+        "It ignores === and tells you to use =="
+      ],
+      "answer": 2,
+      "why": "The diagnostic is TS2367. At runtime the comparison would be false. The checker refuses it because it can never succeed."
+    },
+    {
+      "id": "mcq-ann",
+      "prompt": "Where does a parameter type go?",
+      "choices": [
+        "Before the name, as in Java: string name",
+        "After the name: name: string",
+        "In a comment above the function",
+        "Only on the return type"
+      ],
+      "answer": 1,
+      "why": "TypeScript puts the annotation after the name. The return type goes after the parameter list."
+    },
+    {
+      "id": "mcq-any",
+      "prompt": "A value is typed any. Which call typechecks?",
+      "choices": [
+        "None. any is rejected under strict",
+        "value.toUpperCase(), and also value.notARealMethod()",
+        "Only methods that exist on every JavaScript value",
+        "Only after an if (typeof value === \"string\") check"
+      ],
+      "answer": 1,
+      "why": "any turns the checker off for that value. unknown is the type that makes you narrow before you touch it."
+    },
+    {
+      "id": "mcq-struct",
+      "prompt": "A function wants { name: string }. You pass a variable of type { name: string; score: number }. What happens?",
+      "choices": [
+        "Error: the types have different names",
+        "Error: extra fields are always forbidden",
+        "Allowed, because the value has every field the function uses",
+        "Allowed only if the variable was created with the class keyword"
+      ],
+      "answer": 2,
+      "why": "TypeScript checks shapes, not names. Extra fields are fine once the value is already stored in a variable. A fresh object literal is checked more strictly."
+    },
+    {
+      "id": "mcq-never",
+      "prompt": "A function always throws and never returns. Its return type is:",
+      "choices": ["void", "undefined", "null", "never"],
+      "answer": 3,
+      "why": "void means the caller should ignore a return value. never means there is no return. After a never call, later lines are unreachable."
+    },
+    {
+      "id": "mcq-import-type",
+      "prompt": "Why write import type { Student } instead of a normal import?",
+      "choices": [
+        "It makes Student exist at runtime",
+        "It keeps a type-only name out of the emitted JavaScript",
+        "It is required for every interface, even ones in the same file",
+        "It turns on strict mode for that file"
+      ],
+      "answer": 1,
+      "why": "import type is erased. A leftover runtime import of a type can crash, which is why verbatimModuleSyntax insists on it."
+    },
+    {
+      "id": "mcq-union",
+      "prompt": "id is number | string. Which operation is safe without a check?",
+      "choices": [
+        "id.toUpperCase()",
+        "id * 2",
+        "Putting id inside a template string",
+        "id.push(1)"
+      ],
+      "answer": 2,
+      "why": "A union only allows what both members allow. A template accepts both a number and a string. toUpperCase is strings only. Multiplication is numbers only."
+    }
+  ],
+  "code": [
+    {
+      "id": "code-never",
+      "prompt": "A function fails by throwing and does not return. Type only the return type, the single word.",
+      "accept": ["never"],
+      "solution": "never"
+    },
+    {
+      "id": "code-union",
+      "prompt": "An id from a form might be a number or a string. Write the type and nothing else.",
+      "accept": ["number|string", "string|number"],
+      "solution": "number | string"
+    },
+    {
+      "id": "code-optional",
+      "prompt": "Write a property declaration for an email that may be left out. The property name is email and the type is string.",
+      "accept": ["email?:string", "email?:string;"],
+      "solution": "email?: string"
+    },
+    {
+      "id": "code-twice",
+      "prompt": "Write a function twice that takes a string word and returns that word, a space, and the same word again. Include both type annotations.",
+      "accept": [
+        "functiontwice(word:string):string{returnword+\" \"+word}",
+        "functiontwice(word:string):string{returnword+''+word}",
+        "functiontwice(word:string):string{return`${word} ${word}`}",
+        "consttwice=(word:string):string=>word+\" \"+word"
+      ],
+      "solution": "function twice(word: string): string {\n  return word + \" \" + word;\n}"
+    },
+    {
+      "id": "code-passed",
+      "prompt": "Write passed so it takes a number score and returns a boolean. Return true when score is at least 60.",
+      "accept": [
+        "functionpassed(score:number):boolean{returnscore>=60}",
+        "constpassed=(score:number):boolean=>score>=60"
+      ],
+      "solution": "function passed(score: number): boolean {\n  return score >= 60;\n}"
+    },
+    {
+      "id": "code-narrow",
+      "prompt": "value is unknown. Write the if condition that narrows it to a string. The condition only, including the parentheses.",
+      "accept": ["(typeofvalue===\"string\")", "(typeofvalue=='string')"],
+      "solution": "(typeof value === \"string\")"
+    }
+  ],
+  "interview": [
+    {
+      "id": "iv-any",
+      "prompt": "What is the difference between any and unknown?",
+      "listens": [
+        "Both can hold any value.",
+        "any lets you do anything with the value, so mistakes pass the checker.",
+        "unknown lets you hold the value but not use it until you narrow it.",
+        "You reach for unknown at a boundary such as JSON, not any."
+      ],
+      "model": "any and unknown are both ways to say the type is not fixed yet. any disables checking for that value, so it spreads into every place you pass it. unknown stays checked: you can assign anything to it, and you cannot read a property until a test such as typeof narrows it. At a boundary you do not trust, unknown is the honest type."
+    },
+    {
+      "id": "iv-erase",
+      "prompt": "Do TypeScript types exist at runtime?",
+      "listens": [
+        "No. The compiler erases them.",
+        "tsc emits JavaScript.",
+        "A type error is a failed build, not an exception you can catch.",
+        "A program can typecheck and still throw, for example on an empty string that the type string allows."
+      ],
+      "model": "Types are erased. The running program is JavaScript, and it does not re-check your annotations. If the checker was wrong, or you forced the JavaScript to run, nothing in the type system throws. Runtime failures are ordinary JavaScript: throw, bad values, network errors."
+    },
+    {
+      "id": "iv-struct",
+      "prompt": "Explain structural typing to someone who writes Java.",
+      "listens": [
+        "Java checks type names. TypeScript checks fields.",
+        "If the shape fits, the value is accepted, even when the names differ.",
+        "A fresh object literal is checked more strictly, to catch typos.",
+        "Private fields are the point where two classes stop being interchangeable."
+      ],
+      "model": "In Java, a Student is not a Person unless you declared that relationship. In TypeScript, a function that needs { name: string } accepts any value that has a string name, whatever the type is called. Extra fields are allowed once the value is stored in a variable. Writing the object inline is stricter, so a typo like socre is reported."
+    },
+    {
+      "id": "iv-iface",
+      "prompt": "When do you use an interface, and when a type alias?",
+      "listens": [
+        "Unions, tuples, and primitive names have to be type aliases.",
+        "An object shape can be either.",
+        "Interfaces can merge, which is useful for libraries and surprising in application code.",
+        "Neither keyword creates a runtime value or a nominal type."
+      ],
+      "model": "Use a type alias for a union, a tuple, or a renamed primitive. Use either an interface or an alias for an object. Interfaces are the usual spelling of a contract a class implements. Two interface declarations with the same name combine; two aliases with the same name are an error. Pick one style for data objects and keep it."
+    },
+    {
+      "id": "iv-generic",
+      "prompt": "Why do generics exist? Compare them with Java.",
+      "listens": [
+        "One function, many element types, without any.",
+        "The type parameter links the input to the output.",
+        "It is erased, like Java, so you cannot write new T().",
+        "Inference usually fills T in from the argument."
+      ],
+      "model": "A function like first should return a string from a string array and a number from a number array. A union would claim the array is mixed. any would forget which array you passed. A type parameter T says the output uses the same type as the input. Callers rarely write T themselves. As in Java, T does not exist at runtime, so the function cannot construct a T unless the caller passes a value."
+    },
+    {
+      "id": "iv-disc",
+      "prompt": "What is a discriminated union, and why not optional fields?",
+      "listens": [
+        "Several object shapes in one union.",
+        "A shared literal field, often called kind, says which shape you have.",
+        "After you test kind, the other fields narrow.",
+        "Optional fields can be combined in ways that are not a real state."
+      ],
+      "model": "A discriminated union is a union of objects that share a literal field, such as kind: \"essay\" or kind: \"quiz\". Checking that field throws away the other shapes, so you can read words on an essay and questions on a quiz. Optional fields on one object let impossible combinations through. The literal tag keeps the cases distinct."
+    },
+    {
+      "id": "iv-assert",
+      "prompt": "What is wrong with value as string, or with value! ?",
+      "listens": [
+        "Both are erased. They do not test anything.",
+        "They can make a later type a lie.",
+        "A double assertion through unknown defeats the overlap check.",
+        "Prefer a narrow, or return undefined, or throw after a real check."
+      ],
+      "model": "as and ! tell the checker to trust you. They disappear from the JavaScript. If the value is not that type, every later check believes the lie. Use them only when you can say the runtime fact that makes them true. Otherwise narrow with typeof, or change the return type to include undefined."
+    },
+    {
+      "id": "iv-json",
+      "prompt": "fetch gives you JSON typed as any. How do you handle it?",
+      "listens": [
+        "Annotate the parsed body as unknown immediately.",
+        "Check the shape with a type predicate before you use fields.",
+        "response.ok is false for HTTP errors. fetch does not throw for those.",
+        "Do not pass the any onward."
+      ],
+      "model": "response.json() is typed as any in the DOM types, which turns checking off. Put the result in an unknown variable, then accept it only if a predicate confirms the fields you need. Also check response.ok, because a 404 still resolves the promise. Return undefined or a result type when the body is the wrong shape."
+    }
+  ]
+}
