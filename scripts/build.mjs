@@ -8,7 +8,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const site = path.join(root, "site");
 
-function pageShell({ title, description, depth, bodyAttrs, main }) {
+function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = "" }) {
   const prefix = depth === 0 ? "" : "../";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -18,13 +18,17 @@ function pageShell({ title, description, depth, bodyAttrs, main }) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/styles.css">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=4">
 </head>
 <body ${bodyAttrs}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="${prefix}index.html">TypeScript, slowly</a>
+      <nav class="top-nav" aria-label="Site">
+        <a href="${prefix}index.html">Lessons</a>
+        <a href="${prefix}practice.html">Practice</a>
+      </nav>
       <p class="top-progress" data-progress-label>Progress is saved in this browser.</p>
     </div>
   </header>
@@ -34,7 +38,8 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js"></script>
+  <script src="${prefix}assets/app.js?v=4"></script>
+${extraScripts}
 </body>
 </html>
 `;
@@ -85,6 +90,7 @@ ${items}
       <p class="lede">One small idea a day for a programmer who already knows Java and Python, and is meeting JavaScript's type system for the first time.</p>
       <div class="hero-actions">
         <a class="button" data-continue href="day/01.html">Start with day 1</a>
+        <a class="button button-quiet" href="practice.html">Test yourself</a>
         <p class="quiet">${unlockedThrough} of 90 lessons open on this site.</p>
       </div>
       <div class="bar" data-progress role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
@@ -169,6 +175,40 @@ ${renderMarkdown(lesson.body)}
   });
 }
 
+function renderPractice(unlockedThrough) {
+  const bank = JSON.parse(fs.readFileSync(path.join(root, "practice", "bank.json"), "utf8"));
+  const json = JSON.stringify(bank).replaceAll("<", "\\u003c");
+  const main = `    <header class="hero">
+      <p class="kicker">Practice</p>
+      <h1>Test yourself</h1>
+      <p class="lede">Multiple choice, short coding answers, and the questions interviewers actually ask. These are original prompts in the words of this course. Your score stays in this browser.</p>
+      <p class="quiet" data-practice-summary>Checking this browser…</p>
+    </header>
+    <section class="practice-block" id="mcq">
+      <h2>Multiple choice</h2>
+      <div data-mcq></div>
+    </section>
+    <section class="practice-block" id="code">
+      <h2>Coding</h2>
+      <p>Type the answer. The checker ignores spaces and comments. It is a text match against a known solution, not the TypeScript compiler.</p>
+      <div data-code></div>
+    </section>
+    <section class="practice-block" id="interview">
+      <h2>Interview</h2>
+      <p>Answer out loud or in the box. Then open the notes and see whether you mentioned what an interviewer is listening for.</p>
+      <div data-interview></div>
+    </section>
+    <script type="application/json" id="practice-bank">${json}</script>`;
+  return pageShell({
+    title: "Test yourself",
+    description: "Multiple choice, coding checks, and TypeScript interview questions.",
+    depth: 0,
+    bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
+    main,
+    extraScripts: `  <script src="assets/practice.js?v=4"></script>`,
+  });
+}
+
 function resetDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -186,10 +226,11 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "favicon.svg"]) {
+  for (const asset of ["styles.css", "app.js", "practice.js", "favicon.svg"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
   fs.writeFileSync(path.join(dist, "index.html"), renderIndex(lessons, unlockedThrough));
+  fs.writeFileSync(path.join(dist, "practice.html"), renderPractice(unlockedThrough));
   for (const lesson of lessons) {
     const file = path.join(dist, "day", `${String(lesson.day).padStart(2, "0")}.html`);
     fs.writeFileSync(file, renderLesson(lesson, lessons, unlockedThrough));
