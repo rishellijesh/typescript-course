@@ -1,6 +1,7 @@
 # Publishes one new lesson a day and deploys the site.
 # A push made with GITHUB_TOKEN does not trigger another workflow, so this
 # same job deploys GitHub Pages after it commits the unlock.
+# actions: read lets the deploy step find the site file this job uploaded.
 
 name: Daily lesson
 
@@ -18,6 +19,7 @@ on:
         default: true
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
