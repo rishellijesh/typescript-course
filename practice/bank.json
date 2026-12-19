@@ -90,6 +90,78 @@
       ],
       "answer": 2,
       "why": "A union only allows what both members allow. A template accepts both a number and a string. toUpperCase is strings only. Multiplication is numbers only."
+    },
+    {
+      "id": "mcq-const",
+      "prompt": "const user = { name: \"Ada\" }. Which line does TypeScript allow?",
+      "choices": [
+        "user = { name: \"Grace\" }",
+        "user.name = \"Grace\"",
+        "Both lines",
+        "Neither line, because const freezes the object"
+      ],
+      "answer": 1,
+      "why": "const stops you from assigning a new value to the binding. The object itself can still change unless you mark its fields readonly."
+    },
+    {
+      "id": "mcq-array",
+      "prompt": "Which annotation means an array of strings?",
+      "choices": [
+        "Array<string>",
+        "string[]",
+        "Both Array<string> and string[]",
+        "string, because TypeScript arrays are untyped"
+      ],
+      "answer": 2,
+      "why": "string[] and Array<string> are the same type. Use one spelling and stay with it."
+    },
+    {
+      "id": "mcq-nullish",
+      "prompt": "count is 0. What does count ?? 10 evaluate to?",
+      "choices": [
+        "10, because 0 is falsy",
+        "0, because ?? only replaces null and undefined",
+        "undefined",
+        "A type error, because ?? needs a string"
+      ],
+      "answer": 1,
+      "why": "?? uses the right side only when the left side is null or undefined. 0, false, and \"\" stay as they are. || would replace those too."
+    },
+    {
+      "id": "mcq-optional",
+      "prompt": "user may be undefined. Which expression reads name without throwing?",
+      "choices": [
+        "user.name",
+        "user?.name",
+        "user!.name, which checks at runtime",
+        "user->name"
+      ],
+      "answer": 1,
+      "why": "Optional chaining returns undefined when user is null or undefined. user!.name only tells the checker to trust you. It does not add a runtime check."
+    },
+    {
+      "id": "mcq-readonly",
+      "prompt": "A parameter is typed readonly string[]. What can the function do?",
+      "choices": [
+        "Push a new string onto the array",
+        "Read the array, and not call push or assign an index",
+        "Nothing, because readonly arrays cannot be passed",
+        "Change the array only if it was created with const"
+      ],
+      "answer": 1,
+      "why": "readonly string[] is a view that forbids mutation through that name. The caller may still hold a mutable array."
+    },
+    {
+      "id": "mcq-guard",
+      "prompt": "After if (typeof value === \"string\"), what does the checker know inside the block?",
+      "choices": [
+        "Nothing. typeof is only a runtime check",
+        "value is a string",
+        "value is any",
+        "value is never"
+      ],
+      "answer": 1,
+      "why": "TypeScript narrows a union when it sees a check it understands, including typeof, in, and equality against a literal."
     }
   ],
   "code": [
@@ -136,6 +208,33 @@
       "prompt": "value is unknown. Write the if condition that narrows it to a string. The condition only, including the parentheses.",
       "accept": ["(typeofvalue===\"string\")", "(typeofvalue=='string')"],
       "solution": "(typeof value === \"string\")"
+    },
+    {
+      "id": "code-array",
+      "prompt": "Write the type of an array of strings, using the square-bracket spelling and nothing else.",
+      "accept": ["string[]"],
+      "solution": "string[]"
+    },
+    {
+      "id": "code-alias",
+      "prompt": "Write a type alias named Id for a number or a string.",
+      "accept": ["typeId=number|string", "typeId=string|number"],
+      "solution": "type Id = number | string"
+    },
+    {
+      "id": "code-length",
+      "prompt": "Write a function lengthOf that takes a string text and returns a number: the length of text.",
+      "accept": [
+        "functionlengthOf(text:string):number{returntext.length}",
+        "constlengthOf=(text:string):number=>text.length"
+      ],
+      "solution": "function lengthOf(text: string): number {\n  return text.length;\n}"
+    },
+    {
+      "id": "code-nullish",
+      "prompt": "count is number | undefined. Write the expression that uses count, or 0 when count is null or undefined.",
+      "accept": ["count??0"],
+      "solution": "count ?? 0"
     }
   ],
   "interview": [
@@ -226,6 +325,50 @@
         "Do not pass the any onward."
       ],
       "model": "response.json() is typed as any in the DOM types, which turns checking off. Put the result in an unknown variable, then accept it only if a predicate confirms the fields you need. Also check response.ok, because a 404 still resolves the promise. Return undefined or a result type when the body is the wrong shape."
+    },
+    {
+      "id": "iv-strict",
+      "prompt": "What does strict mode change for null and undefined?",
+      "listens": [
+        "strictNullChecks is part of strict.",
+        "null and undefined are not assignable to string or number.",
+        "You have to narrow, or include null in the type.",
+        "Without that check, a missing value looks like a string until it throws."
+      ],
+      "model": "With strict on, null and undefined are their own types. A string variable cannot hold them unless you write string | null or string | undefined. Before you call a string method, you narrow the value. That catches the missing case at compile time instead of as a runtime crash."
+    },
+    {
+      "id": "iv-narrow",
+      "prompt": "What is narrowing?",
+      "listens": [
+        "The checker follows a runtime test and shrinks a union.",
+        "typeof, in, equality, and truthiness are common tests.",
+        "After the test, only the matching members remain.",
+        "A narrowing test is real code. An assertion is not."
+      ],
+      "model": "Narrowing is how TypeScript uses a check you already wrote. If value is string | number and you test typeof value === \"string\", the string branch can call string methods and the other branch sees a number. The JavaScript test is what makes the smaller type true."
+    },
+    {
+      "id": "iv-readonly",
+      "prompt": "What does readonly mean on a property or an array?",
+      "listens": [
+        "It is a compile-time restriction, and it is erased.",
+        "You can read the value. You cannot assign the property or mutate through that array type.",
+        "The object at runtime is still an ordinary JavaScript object.",
+        "A caller with a mutable reference can still change the data."
+      ],
+      "model": "readonly tells the checker that this name must not write. It does not freeze the object. The emitted JavaScript has no readonly. If another variable still has a mutable type for the same array, that other name can push. Use readonly when a function should only look."
+    },
+    {
+      "id": "iv-class",
+      "prompt": "How is a TypeScript class different from an interface?",
+      "listens": [
+        "A class exists at runtime and can be constructed.",
+        "An interface is erased and describes a shape.",
+        "A class can implement an interface.",
+        "Two classes are not interchangeable just because their public fields match, once private fields are involved."
+      ],
+      "model": "A class is a value. You can call new on it, and the JavaScript remains after compilation. An interface is only a type. It disappears, and it cannot be constructed. A class may implement an interface so the checker confirms the methods exist. Use a class when you need behavior and instances. Use an interface or a type when you only need to describe data."
     }
   ]
 }

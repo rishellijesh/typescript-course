@@ -6,11 +6,15 @@ One lesson is a small slice: an explanation in original words, a few programs, a
 
 ## Practice
 
-The [practice page](https://rishellijesh.github.io/typescript-course/practice.html) has three checks you can use at any time: multiple choice, short coding answers, and interview questions. The interview prompts are the ones hiring loops actually ask (any versus unknown, structural typing, erasure, generics, discriminated unions). The wording is original. Scores stay in the browser.
+The [practice page](https://rishellijesh.github.io/typescript-course/practice.html) has three checks you can use at any time: multiple choice, short coding answers, and interview questions. The interview prompts are the ones hiring loops actually ask (any versus unknown, structural typing, erasure, generics, discriminated unions). The wording is original. A wrong multiple-choice or coding answer stays on a review list until you get it right. Scores stay in the browser.
+
+## Notes
+
+The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is a private place to write what confused you or what clicked. Notes stay in the browser that saved them. Other people cannot see them.
 
 ## Study
 
-Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Checkmarks are stored in your browser only. Clearing the site data, or switching browsers, clears them.
+Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Each code block has a copy button. Each open lesson has a notes box. The index can search lesson titles and summaries, including days that are still locked. Checkmarks, a study streak, lesson notes, practice scores, and private notes are stored in your browser. Export progress on the index writes those items to a file, and Import progress reads that file back. Clearing the site data, or switching browsers, clears them unless you have exported a copy.
 
 The later lessons are listed on the index so the shape of the course is visible. Their full text is left off the built site until that day unlocks. The markdown sources in [`lessons/`](lessons) are in this public repository, so reading ahead is possible on purpose. The lock is a pace, not a secret.
 

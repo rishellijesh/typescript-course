@@ -64,8 +64,18 @@ function main() {
   assert(locked.includes("is-locked-page"), "the next lesson should explain that it is locked");
   assert(index.includes("TypeScript, slowly"), "index should render");
   assert(index.includes("practice.html"), "the index should link to practice");
+  assert(index.includes("notes.html"), "the index should link to notes");
+  assert(index.includes("data-lesson-search"), "the index should include lesson search");
+  assert(index.includes("data-export"), "the index should include progress export");
+  assert(day1.includes("data-copy"), "open lessons should include a copy button");
+  assert(day1.includes("data-lesson-note"), "open lessons should include a notes box");
   assert(practice.includes("Multiple choice"), "practice page should render");
+  assert(practice.includes("Review misses"), "practice page should include a review list");
   assert(practice.includes("any and unknown"), "practice page should include an interview question");
+  assert(practice.includes("mcq-guard"), "practice page should include the added questions");
+  const notes = fs.readFileSync(path.join(root, "dist", "notes.html"), "utf8");
+  assert(notes.includes("Private notes"), "notes page should render");
+  assert(notes.includes("Other people cannot see them"), "notes page should say notes stay in the browser");
   assert((index.match(/data-day="/g) || []).length === 90, "index should list 90 days");
 
   const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;

@@ -143,6 +143,7 @@ function renderCode(lang, code) {
     .map((file) => {
       const bits = [`<span>${escapeHtml(caption)}</span>`];
       if (file.name) bits.push(`<span class="file">${escapeHtml(file.name)}</span>`);
+      bits.push(`<button type="button" class="copy-button" data-copy>Copy</button>`);
       const body = highlight ? highlightTypeScript(file.body) : escapeHtml(file.body);
       return `<figure class="code${lang === "ts-error" ? " is-error" : ""}">
 <figcaption>${bits.join("")}</figcaption>
