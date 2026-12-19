@@ -32,6 +32,38 @@ function updateSummary(data, score) {
   if (summary) summary.textContent = `${done} of ${total} checks passed in this browser`;
 }
 
+function reviewItems(data, score) {
+  const misses = [];
+  for (const item of data.mcq) {
+    if (score[item.id] && score[item.id].ok === false) {
+      misses.push({ id: item.id, label: item.prompt });
+    }
+  }
+  for (const item of data.code) {
+    if (score[item.id] && score[item.id].ok === false) {
+      misses.push({ id: item.id, label: item.prompt });
+    }
+  }
+  return misses;
+}
+
+function renderReview(data, score) {
+  const list = document.querySelector("[data-review-list]");
+  const empty = document.querySelector("[data-review-empty]");
+  if (!list || !empty) return;
+  const misses = reviewItems(data, score);
+  list.replaceChildren();
+  empty.hidden = misses.length > 0;
+  for (const miss of misses) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${miss.id}`;
+    link.textContent = miss.label;
+    item.append(link);
+    list.append(item);
+  }
+}
+
 function renderMcq(items) {
   return items
     .map((item, index) => {
@@ -115,6 +147,7 @@ function setup(data) {
   document.querySelector("[data-code]").innerHTML = renderCode(data.code);
   document.querySelector("[data-interview]").innerHTML = renderInterview(data.interview);
   updateSummary(data, score);
+  renderReview(data, score);
 
   document.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-mcq]");
@@ -126,6 +159,7 @@ function setup(data) {
       writeScore(score);
       setResult(item.id, ok, ok ? `Correct. ${item.why}` : `Not that one. ${item.why}`);
       updateSummary(data, score);
+      renderReview(data, score);
       return;
     }
 
@@ -146,6 +180,7 @@ function setup(data) {
       solution.hidden = false;
       solution.querySelector("code").textContent = item.solution;
       updateSummary(data, score);
+      renderReview(data, score);
       return;
     }
 

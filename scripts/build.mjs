@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=4">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=5">
 </head>
 <body ${bodyAttrs}>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
       <nav class="top-nav" aria-label="Site">
         <a href="${prefix}index.html">Lessons</a>
         <a href="${prefix}practice.html">Practice</a>
+        <a href="${prefix}notes.html">Notes</a>
       </nav>
       <p class="top-progress" data-progress-label>Progress is saved in this browser.</p>
     </div>
@@ -38,7 +39,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=4"></script>
+  <script src="${prefix}assets/app.js?v=5"></script>
 ${extraScripts}
 </body>
 </html>
@@ -59,7 +60,8 @@ function renderIndex(lessons, unlockedThrough) {
         .map((lesson) => {
           const open = lesson.day <= unlockedThrough;
           const href = `day/${String(lesson.day).padStart(2, "0")}.html`;
-          return `<li class="day${open ? "" : " is-locked"}" data-day="${lesson.day}" data-open="${open ? "true" : "false"}">
+          const search = `${lesson.title} ${lesson.summary}`.toLowerCase();
+          return `<li class="day${open ? "" : " is-locked"}" data-day="${lesson.day}" data-open="${open ? "true" : "false"}" data-search="${escapeHtml(search)}">
   <a href="${href}">
     <span class="num">${String(lesson.day).padStart(2, "0")}</span>
     <span class="day-copy">
@@ -96,6 +98,12 @@ ${items}
       <div class="bar" data-progress role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
         <span data-progress-fill></span>
       </div>
+      <p class="quiet" data-streak>Streak: 0 days</p>
+      <div class="backup-row">
+        <button type="button" class="button button-quiet" data-export>Export progress</button>
+        <label class="button button-quiet import-label">Import progress<input type="file" accept="application/json,.json" data-import></label>
+        <p class="quiet" data-backup-status></p>
+      </div>
     </header>
     <section class="how">
       <h2>How a day works</h2>
@@ -106,6 +114,11 @@ ${items}
       </ol>
       <p>A new lesson is published once a day. Later lessons are listed here so you can see the road, and their full text stays off the site until they open. The source files are in the repository if you deliberately want to read ahead.</p>
     </section>
+    <div class="search-row">
+      <label class="answer-label" for="lesson-search">Search lessons</label>
+      <input id="lesson-search" data-lesson-search type="search" placeholder="Title or summary" autocomplete="off">
+      <p class="quiet" data-search-empty hidden>No lessons match that search.</p>
+    </div>
     <nav class="week-nav" aria-label="Weeks">${weekNav}</nav>
 ${sections}
     <p class="reset-row"><button type="button" class="text-button" data-reset-progress>Clear checkmarks in this browser</button></p>`;
@@ -144,6 +157,11 @@ function renderLesson(lesson, lessons, unlockedThrough) {
       <div class="content">
 ${renderMarkdown(lesson.body)}
       </div>
+      <section class="lesson-notes">
+        <label class="answer-label" for="lesson-note">Notes for this day</label>
+        <textarea id="lesson-note" data-lesson-note rows="4" maxlength="4000" placeholder="Saved in this browser."></textarea>
+        <p class="quiet" data-note-status></p>
+      </section>
       <div class="done-row">
         <button type="button" class="button" data-mark-done>Mark this day done</button>
       </div>
@@ -184,6 +202,11 @@ function renderPractice(unlockedThrough) {
       <p class="lede">Multiple choice, short coding answers, and the questions interviewers actually ask. These are original prompts in the words of this course. Your score stays in this browser.</p>
       <p class="quiet" data-practice-summary>Checking this browser…</p>
     </header>
+    <section class="practice-block" id="review">
+      <h2>Review misses</h2>
+      <p class="quiet" data-review-empty>No misses in this browser.</p>
+      <ul class="review-list" data-review-list></ul>
+    </section>
     <section class="practice-block" id="mcq">
       <h2>Multiple choice</h2>
       <div data-mcq></div>
@@ -205,7 +228,34 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=4"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=5"></script>`,
+  });
+}
+
+function renderNotes(unlockedThrough) {
+  const main = `    <header class="hero">
+      <p class="kicker">Notes</p>
+      <h1>Private notes</h1>
+      <p class="lede">Write a short note with no name. Use it for what confused you, or what finally clicked.</p>
+      <p class="notes-banner">These notes stay in this browser. Other people cannot see them.</p>
+    </header>
+    <div class="notes-list" data-notes-list aria-live="polite"></div>
+    <form class="notes-form" data-notes-form>
+      <label class="answer-label" for="notes-input">Your note</label>
+      <textarea id="notes-input" data-notes-input rows="4" maxlength="500" placeholder="Up to 500 characters."></textarea>
+      <div class="q-actions">
+        <button type="submit" class="button">Save note</button>
+        <button type="button" class="text-button" data-notes-clear>Clear notes in this browser</button>
+      </div>
+      <p class="q-result" data-notes-status></p>
+    </form>`;
+  return pageShell({
+    title: "Private notes",
+    description: "Private notes about the TypeScript course, saved in this browser.",
+    depth: 0,
+    bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
+    main,
+    extraScripts: `  <script src="assets/notes.js?v=5"></script>`,
   });
 }
 
@@ -226,11 +276,12 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "practice.js", "favicon.svg"]) {
+  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "favicon.svg"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
   fs.writeFileSync(path.join(dist, "index.html"), renderIndex(lessons, unlockedThrough));
   fs.writeFileSync(path.join(dist, "practice.html"), renderPractice(unlockedThrough));
+  fs.writeFileSync(path.join(dist, "notes.html"), renderNotes(unlockedThrough));
   for (const lesson of lessons) {
     const file = path.join(dist, "day", `${String(lesson.day).padStart(2, "0")}.html`);
     fs.writeFileSync(file, renderLesson(lesson, lessons, unlockedThrough));

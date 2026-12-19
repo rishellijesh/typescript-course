@@ -421,6 +421,7 @@ summary {
   margin: 1.2rem 0 1.6rem;
   padding-top: 0.2rem;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 5.5rem;
 }
 
 .choices { list-style: none; padding: 0; }
@@ -485,10 +486,101 @@ textarea {
   color: var(--ink-soft);
 }
 
+.search-row { margin: 0 0 1.2rem; }
+
+.search-row input,
+.backup-row input[type="file"] {
+  font: inherit;
+}
+
+.search-row input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--code);
+  color: var(--ink);
+}
+
+.backup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 0.9rem;
+  align-items: center;
+  margin: 0.8rem 0 1.4rem;
+}
+
+.import-label { cursor: pointer; }
+
+.import-label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.copy-button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--teal-deep);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lesson-notes { margin-top: 1.6rem; }
+
+.lesson-notes textarea { font-family: var(--serif); }
+
+.review-list {
+  list-style: none;
+  padding: 0;
+}
+
+.review-list a { text-decoration: none; }
+
+.notes-banner {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: #121c2b;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1.2rem 0;
+}
+
+.note-card {
+  padding: 0.7rem 0.9rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.note-card p { margin: 0.15rem 0; }
+
+.note-meta {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.notes-form textarea { font-family: var(--serif); }
+
 @media (max-width: 640px) {
   .day a { grid-template-columns: 2.2rem 1fr; }
   .state { grid-column: 2; }
   .top-inner { flex-direction: column; gap: 0.15rem; }
+  .q { scroll-margin-top: 8.5rem; }
   .pager { grid-template-columns: 1fr; }
   .pager-link:last-child { text-align: left; }
 }
