@@ -64,6 +64,8 @@ function main() {
   assert(locked.includes("is-locked-page"), "the next lesson should explain that it is locked");
   assert(index.includes("TypeScript, slowly"), "index should render");
   assert(index.includes("assets/logo.png"), "the index should show the pixel logo");
+  assert(!index.includes("hero-logo"), "the index should not repeat the logo in the hero");
+  assert(index.includes("brand-slowly"), "the brand should show slowly in its own size");
   assert(index.includes("assets/favicon.png"), "the site should use the pixel favicon");
   assert(index.includes("practice.html"), "the index should link to practice");
   assert(index.includes("notes.html"), "the index should link to notes");
