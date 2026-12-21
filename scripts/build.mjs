@@ -17,14 +17,17 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=5">
+  <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=6">
 </head>
 <body ${bodyAttrs}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="${prefix}index.html">TypeScript, slowly</a>
+      <a class="brand" href="${prefix}index.html">
+        <img class="brand-logo" src="${prefix}assets/logo.png" width="48" height="48" alt="">
+        <span>TypeScript, slowly</span>
+      </a>
       <nav class="top-nav" aria-label="Site">
         <a href="${prefix}index.html">Lessons</a>
         <a href="${prefix}practice.html">Practice</a>
@@ -39,7 +42,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=5"></script>
+  <script src="${prefix}assets/app.js?v=6"></script>
 ${extraScripts}
 </body>
 </html>
@@ -87,6 +90,7 @@ ${items}
     .join("\n");
 
   const main = `    <header class="hero">
+      <img class="hero-logo" src="assets/logo.png" width="160" height="160" alt="Pixel art logo of a person at a keyboard, with a TS badge">
       <p class="kicker">A ninety-day course</p>
       <h1>TypeScript, slowly</h1>
       <p class="lede">One small idea a day for a programmer who already knows Java and Python, and is meeting JavaScript's type system for the first time.</p>
@@ -228,7 +232,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=5"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=6"></script>`,
   });
 }
 
@@ -255,7 +259,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=5"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=6"></script>`,
   });
 }
 
@@ -274,10 +278,13 @@ function main() {
   }
 
   resetDir(dist);
-  fs.mkdirSync(path.join(dist, "assets"), { recursive: true });
+  fs.mkdirSync(path.join(dist, "assets", "fonts"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "favicon.svg"]) {
+  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "logo.png", "favicon.png"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
+  }
+  for (const font of ["Jersey25-Regular.ttf"]) {
+    fs.copyFileSync(path.join(site, "fonts", font), path.join(dist, "assets", "fonts", font));
   }
   fs.writeFileSync(path.join(dist, "index.html"), renderIndex(lessons, unlockedThrough));
   fs.writeFileSync(path.join(dist, "practice.html"), renderPractice(unlockedThrough));

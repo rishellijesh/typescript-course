@@ -63,6 +63,8 @@ function main() {
   assert(!locked.includes("<pre>"), `day ${unlockedThrough + 1} should stay locked`);
   assert(locked.includes("is-locked-page"), "the next lesson should explain that it is locked");
   assert(index.includes("TypeScript, slowly"), "index should render");
+  assert(index.includes("assets/logo.png"), "the index should show the pixel logo");
+  assert(index.includes("assets/favicon.png"), "the site should use the pixel favicon");
   assert(index.includes("practice.html"), "the index should link to practice");
   assert(index.includes("notes.html"), "the index should link to notes");
   assert(index.includes("data-lesson-search"), "the index should include lesson search");

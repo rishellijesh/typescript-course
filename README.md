@@ -12,6 +12,10 @@ The [practice page](https://rishellijesh.github.io/typescript-course/practice.ht
 
 The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is a private place to write what confused you or what clicked. Notes stay in the browser that saved them. Other people cannot see them.
 
+## Look
+
+The site uses the pixel-art logo and a matching pixel style: square corners, hard borders, and the Jersey 25 typeface.
+
 ## Study
 
 Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Each code block has a copy button. Each open lesson has a notes box. The index can search lesson titles and summaries, including days that are still locked. Checkmarks, a study streak, lesson notes, practice scores, and private notes are stored in your browser. Export progress on the index writes those items to a file, and Import progress reads that file back. Clearing the site data, or switching browsers, clears them unless you have exported a copy.
