@@ -47,7 +47,7 @@ Open the URL the server prints. `npm test` typechecks every example against Type
 
 1. On a schedule, every day at 14:00 UTC, it adds one to `unlockedThrough` (and stops at 90).
 2. It commits that change on the default branch. The commit author and committer are `rishellijesh` with the GitHub noreply address `216501742+rishellijesh@users.noreply.github.com`, so the commit can count on the owner's contribution graph. The workflow does not rewrite dates.
-3. It builds `dist/` and deploys GitHub Pages itself.
+3. It builds `dist/` and deploys GitHub Pages itself. The deploy runs in a second job, after the site file has been uploaded.
 
 A push made with the default `GITHUB_TOKEN` does not start another Actions run, so a normal Pages setup that only rebuilds on push would stay stale. The deploy step is in this workflow for that reason.
 
