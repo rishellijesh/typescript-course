@@ -1,7 +1,8 @@
 # Publishes one new lesson a day and deploys the site.
 # A push made with GITHUB_TOKEN does not trigger another workflow, so this
-# same job deploys GitHub Pages after it commits the unlock.
-# actions: read lets the deploy step find the site file this job uploaded.
+# same run deploys GitHub Pages after it commits the unlock.
+# Deploy runs in a second job so GitHub Pages can see the uploaded site file.
+# actions: read lets the deploy job find that file.
 
 name: Daily lesson
 
@@ -29,11 +30,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,6 +66,17 @@ jobs:
         with:
           path: dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
