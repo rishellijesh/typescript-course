@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=8">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=9">
 </head>
 <body ${bodyAttrs}>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=8"></script>
+  <script src="${prefix}assets/app.js?v=9"></script>
 ${extraScripts}
 </body>
 </html>
@@ -231,7 +231,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=8"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=9"></script>`,
   });
 }
 
@@ -258,7 +258,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=8"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=9"></script>`,
   });
 }
 

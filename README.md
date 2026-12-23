@@ -14,7 +14,7 @@ The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is
 
 ## Look
 
-The site keeps the pixel-art logo. The pages use a black background, large type, and simple buttons.
+The site keeps the pixel-art logo. The pages use a white background, blue accents, large type, and simple buttons.
 
 ## Study
 
