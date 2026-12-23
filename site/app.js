@@ -3,6 +3,7 @@ const NOTES_KEY = "typescript-slowly-notes";
 const DATES_KEY = "typescript-slowly-dates";
 const PRACTICE_KEY = "typescript-slowly-practice";
 const JOURNAL_KEY = "typescript-slowly-journal";
+const THEME_KEY = "typescript-slowly-theme";
 
 function readJson(key, fallback) {
   try {
@@ -310,5 +311,28 @@ document.addEventListener("change", (event) => {
   }
 });
 
+function currentTheme() {
+  return document.documentElement.dataset.theme === "night" ? "night" : "day";
+}
+
+function applyTheme(theme) {
+  if (theme === "night") document.documentElement.dataset.theme = "night";
+  else delete document.documentElement.dataset.theme;
+  localStorage.setItem(THEME_KEY, theme);
+  const button = document.querySelector("[data-theme-toggle]");
+  if (button) {
+    const night = theme === "night";
+    button.setAttribute("aria-pressed", night ? "true" : "false");
+    button.textContent = night ? "Day mode" : "Night mode";
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest("[data-theme-toggle]");
+  if (!toggle) return;
+  applyTheme(currentTheme() === "night" ? "day" : "night");
+});
+
+applyTheme(currentTheme());
 loadLessonNote();
 refresh();

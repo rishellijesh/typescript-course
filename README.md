@@ -14,7 +14,7 @@ The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is
 
 ## Look
 
-The site keeps the pixel-art logo. The pages use a white background, blue accents, large type, and simple buttons.
+The site keeps the pixel-art logo. Day mode is a light blue and white course page. Night mode switches to a dark lesson workspace. The choice stays in the browser.
 
 ## Study
 
