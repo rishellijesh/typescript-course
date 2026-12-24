@@ -1,0 +1,98 @@
+[
+  {
+    "id": "err-arg",
+    "diagnostic": "src/hello.ts:5:13 - error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "A number was passed where the parameter asks for a string",
+      "The file failed to run and threw an exception",
+      "The function is missing a return type"
+    ],
+    "answer": 0,
+    "why": "TS2345 is an argument error. The sentence names both types: the argument is a number, and the parameter wanted a string."
+  },
+  {
+    "id": "err-assign",
+    "diagnostic": "src/count.ts:2:7 - error TS2322: Type 'string' is not assignable to type 'number'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "A string was assigned where a number was required",
+      "The variable was never declared",
+      "Node could not find the file"
+    ],
+    "answer": 0,
+    "why": "TS2322 is an assignment error. The value is a string, and the place it was written asks for a number."
+  },
+  {
+    "id": "err-implicit",
+    "diagnostic": "src/greet.ts:1:16 - error TS7006: Parameter 'name' implicitly has an 'any' type.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "The parameter has no type, and the checker refused to guess",
+      "The parameter was passed a number",
+      "The file is not a module"
+    ],
+    "answer": 0,
+    "why": "TS7006 means the parameter has no annotation and inference could not find a type. Write the type, or give the checker a value to infer from."
+  },
+  {
+    "id": "err-null",
+    "diagnostic": "src/user.ts:8:3 - error TS18047: 'user' is possibly 'null'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "The code uses user before checking that it is not null",
+      "user was declared as a string",
+      "The program threw because user was null"
+    ],
+    "answer": 0,
+    "why": "The checker is warning before the program runs. Narrow the value, then use it."
+  },
+  {
+    "id": "err-missing",
+    "diagnostic": "src/task.ts:4:7 - error TS2741: Property 'title' is missing in type '{ id: number; }' but required in type 'Task'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "The object does not have the title field that Task requires",
+      "title was spelled with a capital T",
+      "Task is a runtime class that failed to construct"
+    ],
+    "answer": 0,
+    "why": "The object is missing a required field. Add the field, or change the type if the field is allowed to be absent."
+  },
+  {
+    "id": "err-unknown",
+    "diagnostic": "src/parse.ts:6:3 - error TS18046: 'value' is of type 'unknown'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "The code uses an unknown value before narrowing it",
+      "unknown means the value is always a string",
+      "The checker wants the value to be any"
+    ],
+    "answer": 0,
+    "why": "unknown can hold the value, and the code may not use it until a check narrows it."
+  },
+  {
+    "id": "err-union",
+    "diagnostic": "src/id.ts:3:1 - error TS2339: Property 'toUpperCase' does not exist on type 'string | number'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "toUpperCase is not safe on every member of the union",
+      "The union is missing a string",
+      "toUpperCase does not exist on strings"
+    ],
+    "answer": 0,
+    "why": "A union only allows what every member allows. Narrow to a string before calling toUpperCase."
+  },
+  {
+    "id": "err-readonly",
+    "diagnostic": "src/list.ts:4:3 - error TS2339: Property 'push' does not exist on type 'readonly string[]'.",
+    "prompt": "What is the checker objecting to?",
+    "choices": [
+      "The code tries to mutate an array through a readonly view",
+      "The array is empty",
+      "push is not a JavaScript method"
+    ],
+    "answer": 0,
+    "why": "readonly string[] can be read. It does not offer push through that name."
+  }
+]
