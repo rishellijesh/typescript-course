@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=10">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=11">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -38,6 +38,8 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
       <nav class="top-nav" aria-label="Site">
         <a href="${prefix}index.html">Lessons</a>
         <a href="${prefix}practice.html">Practice</a>
+        <a href="${prefix}errors.html">Errors</a>
+        <a href="${prefix}playground.html">Playground</a>
         <a href="${prefix}notes.html">Notes</a>
       </nav>
       <div class="top-tools">
@@ -52,7 +54,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=10"></script>
+  <script src="${prefix}assets/app.js?v=11"></script>
 ${extraScripts}
 </body>
 </html>
@@ -146,6 +148,19 @@ ${sections}
   });
 }
 
+function lessonCheckHtml(day) {
+  const checks = JSON.parse(fs.readFileSync(path.join(root, "practice", "lesson-checks.json"), "utf8"));
+  const check = checks.find((item) => item.day === day);
+  if (!check) throw new Error(`missing lesson check for day ${day}`);
+  const json = JSON.stringify(check).replaceAll("<", "\\u003c");
+  return `      <section class="lesson-check" data-lesson-check>
+        <h2>Check the idea</h2>
+        <p class="quiet">One question about this lesson. The result stays in this browser.</p>
+        <div data-check-root></div>
+        <script type="application/json" id="lesson-check">${json}</script>
+      </section>`;
+}
+
 function renderLesson(lesson, lessons, unlockedThrough) {
   const open = lesson.day <= unlockedThrough;
   const week = weekForDay(lesson.day);
@@ -175,6 +190,7 @@ ${renderMarkdown(lesson.body)}
         <textarea id="lesson-note" data-lesson-note rows="4" maxlength="4000" placeholder="Saved in this browser."></textarea>
         <p class="quiet" data-note-status></p>
       </section>
+${lessonCheckHtml(lesson.day)}
       <div class="done-row">
         <button type="button" class="button" data-mark-done>Mark this day done</button>
       </div>
@@ -203,6 +219,7 @@ ${renderMarkdown(lesson.body)}
     depth: 1,
     bodyAttrs: `data-page="lesson" data-day="${lesson.day}" data-total="90" data-unlocked="${unlockedThrough}"`,
     main: body,
+    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=11"></script>` : "",
   });
 }
 
@@ -241,7 +258,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=10"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=11"></script>`,
   });
 }
 
@@ -268,8 +285,78 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=10"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=11"></script>`,
   });
+}
+
+function renderErrors(unlockedThrough) {
+  const bank = JSON.parse(fs.readFileSync(path.join(root, "practice", "errors.json"), "utf8"));
+  const json = JSON.stringify(bank).replaceAll("<", "\\u003c");
+  const main = `    <header class="hero">
+      <p class="kicker">Errors</p>
+      <h1>Read the diagnostic</h1>
+      <p class="lede">Each item is a location, a code, and a sentence. Say what the checker is objecting to. These are original examples in the shape of a real diagnostic.</p>
+      <p class="quiet" data-error-summary>Checking this browser…</p>
+    </header>
+    <section class="practice-block" id="review">
+      <h2>Review misses</h2>
+      <p class="quiet" data-error-review-empty>No misses in this browser.</p>
+      <ul class="review-list" data-error-review></ul>
+    </section>
+    <section class="practice-block">
+      <h2>Diagnostics</h2>
+      <div data-error-list></div>
+    </section>
+    <script type="application/json" id="error-bank">${json}</script>`;
+  return pageShell({
+    title: "Read the diagnostic",
+    description: "Practice reading TypeScript error messages.",
+    depth: 0,
+    bodyAttrs: `data-page="errors" data-total="90" data-unlocked="${unlockedThrough}"`,
+    main,
+    extraScripts: `  <script src="assets/errors.js?v=11"></script>`,
+  });
+}
+
+function renderPlayground(unlockedThrough) {
+  const main = `    <header class="hero">
+      <p class="kicker">Playground</p>
+      <h1>Check one file</h1>
+      <p class="lede">Write TypeScript and ask the checker. This page checks one file with strict on and target es2025. It does not run a whole project.</p>
+      <p class="quiet">The course lessons use TypeScript 7. That compiler is a native program, so this page uses the last JavaScript build of the checker, TypeScript 6.0.3, with the same strict settings.</p>
+    </header>
+    <label class="answer-label" for="playground-code">TypeScript</label>
+    <textarea id="playground-code" data-playground-code rows="14" spellcheck="false">const greeting: string = "hello";
+console.log(greeting);</textarea>
+    <div class="q-actions">
+      <button type="button" class="button" data-playground-check>Check</button>
+    </div>
+    <p class="q-result" data-playground-status>The checker loads when you press Check.</p>
+    <pre class="q-solution" data-playground-output hidden><code></code></pre>`;
+  return pageShell({
+    title: "Playground",
+    description: "Typecheck one TypeScript file in the browser.",
+    depth: 0,
+    bodyAttrs: `data-page="playground" data-total="90" data-unlocked="${unlockedThrough}"`,
+    main,
+    extraScripts: `  <script src="assets/ts/typescript.js?v=11"></script>
+  <script src="assets/playground.js?v=11"></script>`,
+  });
+}
+
+function copyCompiler(dest) {
+  const lib = path.join(root, "node_modules", "typescript-js", "lib");
+  if (!fs.existsSync(path.join(lib, "typescript.js"))) {
+    throw new Error("typescript-js is not installed. Run npm ci before building the playground.");
+  }
+  fs.mkdirSync(dest, { recursive: true });
+  fs.copyFileSync(path.join(lib, "typescript.js"), path.join(dest, "typescript.js"));
+  fs.mkdirSync(path.join(dest, "lib"), { recursive: true });
+  const libs = fs.readdirSync(lib).filter((name) => name.startsWith("lib.") && name.endsWith(".d.ts"));
+  for (const name of libs) {
+    fs.copyFileSync(path.join(lib, name), path.join(dest, "lib", name));
+  }
+  fs.writeFileSync(path.join(dest, "lib", "index.json"), JSON.stringify(libs));
 }
 
 function resetDir(dir) {
@@ -289,15 +376,18 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets", "fonts"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "logo.png", "favicon.png"]) {
+  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
+  copyCompiler(path.join(dist, "assets", "ts"));
   for (const font of ["Silkscreen-Regular.ttf", "Silkscreen-Bold.ttf"]) {
     fs.copyFileSync(path.join(site, "fonts", font), path.join(dist, "assets", "fonts", font));
   }
   fs.writeFileSync(path.join(dist, "index.html"), renderIndex(lessons, unlockedThrough));
   fs.writeFileSync(path.join(dist, "practice.html"), renderPractice(unlockedThrough));
   fs.writeFileSync(path.join(dist, "notes.html"), renderNotes(unlockedThrough));
+  fs.writeFileSync(path.join(dist, "errors.html"), renderErrors(unlockedThrough));
+  fs.writeFileSync(path.join(dist, "playground.html"), renderPlayground(unlockedThrough));
   for (const lesson of lessons) {
     const file = path.join(dist, "day", `${String(lesson.day).padStart(2, "0")}.html`);
     fs.writeFileSync(file, renderLesson(lesson, lessons, unlockedThrough));

@@ -8,6 +8,10 @@ One lesson is a small slice: an explanation in original words, a few programs, a
 
 The [practice page](https://rishellijesh.github.io/typescript-course/practice.html) has three checks you can use at any time: multiple choice, short coding answers, and interview questions. The interview prompts are the ones hiring loops actually ask (any versus unknown, structural typing, erasure, generics, discriminated unions). The wording is original. A wrong multiple-choice or coding answer stays on a review list until you get it right. Scores stay in the browser.
 
+## Errors and the playground
+
+The [errors page](https://rishellijesh.github.io/typescript-course/errors.html) is a drill for reading a TypeScript diagnostic: the location, the code, and the sentence. The [playground](https://rishellijesh.github.io/typescript-course/playground.html) typechecks one file in the browser. The course lessons use TypeScript 7. That compiler is a native program, so the playground uses TypeScript 6.0.3, the last JavaScript build of the checker, with strict on. Each open lesson also ends with one concept check.
+
 ## Notes
 
 The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is a private place to write what confused you or what clicked. Notes stay in the browser that saved them. Other people cannot see them.

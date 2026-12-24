@@ -74,6 +74,15 @@ function main() {
   assert(index.includes("data-export"), "the index should include progress export");
   assert(day1.includes("data-copy"), "open lessons should include a copy button");
   assert(day1.includes("data-lesson-note"), "open lessons should include a notes box");
+  assert(day1.includes("data-lesson-check"), "open lessons should include a concept check");
+  assert(!locked.includes("data-lesson-check"), "a locked lesson should not publish its concept check");
+  assert(index.includes("errors.html"), "the index should link to the error drill");
+  assert(index.includes("playground.html"), "the index should link to the playground");
+  const errorsPage = fs.readFileSync(path.join(root, "dist", "errors.html"), "utf8");
+  const playground = fs.readFileSync(path.join(root, "dist", "playground.html"), "utf8");
+  assert(errorsPage.includes("Read the diagnostic"), "errors page should render");
+  assert(playground.includes("Check one file"), "playground page should render");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "ts", "typescript.js")), "the playground compiler should be copied");
   assert(practice.includes("Multiple choice"), "practice page should render");
   assert(practice.includes("Review misses"), "practice page should include a review list");
   assert(practice.includes("any and unknown"), "practice page should include an interview question");
