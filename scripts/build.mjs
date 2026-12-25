@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=11">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=12">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -54,7 +54,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=11"></script>
+  <script src="${prefix}assets/app.js?v=12"></script>
 ${extraScripts}
 </body>
 </html>
@@ -219,7 +219,7 @@ ${lessonCheckHtml(lesson.day)}
     depth: 1,
     bodyAttrs: `data-page="lesson" data-day="${lesson.day}" data-total="90" data-unlocked="${unlockedThrough}"`,
     main: body,
-    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=11"></script>` : "",
+    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=12"></script>` : "",
   });
 }
 
@@ -258,7 +258,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=11"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=12"></script>`,
   });
 }
 
@@ -285,7 +285,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=11"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=12"></script>`,
   });
 }
 
@@ -314,7 +314,7 @@ function renderErrors(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="errors" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/errors.js?v=11"></script>`,
+    extraScripts: `  <script src="assets/errors.js?v=12"></script>`,
   });
 }
 
@@ -339,8 +339,8 @@ console.log(greeting);</textarea>
     depth: 0,
     bodyAttrs: `data-page="playground" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/ts/typescript.js?v=11"></script>
-  <script src="assets/playground.js?v=11"></script>`,
+    extraScripts: `  <script src="assets/ts/typescript.js?v=12"></script>
+  <script src="assets/playground.js?v=12"></script>`,
   });
 }
 
