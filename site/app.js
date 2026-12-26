@@ -103,11 +103,14 @@ function refresh() {
     );
   }
 
+  const streakDays = streakLength(readDates());
   const streak = document.querySelector("[data-streak]");
   if (streak) {
-    const days = streakLength(readDates());
-    streak.textContent = days === 1 ? "Streak: 1 day" : `Streak: ${days} days`;
+    streak.textContent = streakDays === 1 ? "Streak: 1 day" : `Streak: ${streakDays} days`;
   }
+
+  refreshWeeks(done, unlocked);
+  refreshBadges(done, streakDays);
 
   const button = document.querySelector("[data-mark-done]");
   if (button) {
@@ -132,6 +135,82 @@ function refresh() {
         : "Review the latest open lesson";
     }
   }
+}
+
+function practicePassed() {
+  const score = readJson(PRACTICE_KEY, {});
+  if (!score || typeof score !== "object" || Array.isArray(score)) return 0;
+  return Object.values(score).filter((item) => item && item.ok).length;
+}
+
+function finishedWeeks(done) {
+  const finished = [];
+  document.querySelectorAll("[data-week]").forEach((card) => {
+    const start = Number(card.dataset.start);
+    const end = Number(card.dataset.end);
+    let complete = Number.isInteger(start) && Number.isInteger(end) && end >= start;
+    for (let day = start; complete && day <= end; day += 1) {
+      if (!done.has(day)) complete = false;
+    }
+    if (complete) finished.push(Number(card.dataset.week));
+  });
+  return finished;
+}
+
+function refreshWeeks(done, unlocked) {
+  document.querySelectorAll("[data-week]").forEach((card) => {
+    const start = Number(card.dataset.start);
+    const end = Number(card.dataset.end);
+    const total = end - start + 1;
+    let marked = 0;
+    for (let day = start; day <= end; day += 1) {
+      if (done.has(day)) marked += 1;
+    }
+    const openDays = Math.max(0, Math.min(end, unlocked) - start + 1);
+    const open = start <= unlocked;
+    card.classList.toggle("is-locked", !open);
+    const count = card.querySelector("[data-week-count]");
+    if (count) count.textContent = `${marked} of ${total} marked done`;
+    const fill = card.querySelector("[data-week-fill]");
+    if (fill) fill.style.width = `${total === 0 ? 0 : (marked / total) * 100}%`;
+    const state = card.querySelector("[data-week-state]");
+    if (state) {
+      if (!open) state.textContent = "Locked";
+      else if (openDays < total) state.textContent = `${openDays} of ${total} open`;
+      else state.textContent = "Open";
+    }
+  });
+}
+
+function setBadge(name, earned) {
+  const badge = document.querySelector(`[data-badge="${name}"]`);
+  if (badge) badge.classList.toggle("is-earned", earned);
+}
+
+function refreshBadges(done, streakDays) {
+  if (!document.querySelector("[data-badges]")) return;
+  setBadge("streak-3", streakDays >= 3);
+  setBadge("streak-7", streakDays >= 7);
+  setBadge("streak-14", streakDays >= 14);
+
+  const weeks = finishedWeeks(done);
+  const weekBadge = document.querySelector("[data-weeks-badge]");
+  const weekNeed = document.querySelector("[data-weeks-need]");
+  setBadge("weeks", weeks.length > 0);
+  if (weekBadge) {
+    weekBadge.textContent =
+      weeks.length === 1 ? "1 week finished" : `${weeks.length} weeks finished`;
+  }
+  if (weekNeed) {
+    weekNeed.textContent = weeks.length
+      ? `Week ${weeks.join(", ")}`
+      : "Mark every day of a week done";
+  }
+
+  const passed = practicePassed();
+  setBadge("practice-1", passed >= 1);
+  setBadge("practice-10", passed >= 10);
+  setBadge("practice-all", passed >= 36);
 }
 
 function applySearch(query) {
