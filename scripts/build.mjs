@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=12">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=13">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -54,7 +54,7 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=12"></script>
+  <script src="${prefix}assets/app.js?v=13"></script>
 ${extraScripts}
 </body>
 </html>
@@ -68,6 +68,21 @@ function renderIndex(lessons, unlockedThrough) {
         `<a href="#week-${week.week}">Week ${week.week}</a>`,
     )
     .join("");
+  const weekMap = weeks
+    .map((week) => {
+      const days = week.end - week.start + 1;
+      const open = week.start <= unlockedThrough;
+      return `<li>
+  <a class="week-card${open ? "" : " is-locked"}" href="#week-${week.week}" data-week="${week.week}" data-start="${week.start}" data-end="${week.end}">
+    <span class="week-card-kicker">Week ${week.week}</span>
+    <span class="week-card-title">${escapeHtml(week.title)}</span>
+    <span class="week-card-count" data-week-count>0 of ${days} marked done</span>
+    <span class="week-card-bar" aria-hidden="true"><span data-week-fill></span></span>
+    <span class="week-card-state" data-week-state>${open ? "Open" : "Locked"}</span>
+  </a>
+</li>`;
+    })
+    .join("\n");
   const sections = weeks
     .map((week) => {
       const items = lessons
@@ -114,6 +129,39 @@ ${items}
         <span data-progress-fill></span>
       </div>
       <p class="quiet" data-streak>Streak: 0 days</p>
+      <section class="badges" data-badges>
+        <h2>Badges</h2>
+        <ul class="badge-list">
+          <li class="badge" data-badge="streak-3">
+            <span class="badge-name">3-day streak</span>
+            <span class="badge-need">Study on 3 days in a row</span>
+          </li>
+          <li class="badge" data-badge="streak-7">
+            <span class="badge-name">7-day streak</span>
+            <span class="badge-need">Study on 7 days in a row</span>
+          </li>
+          <li class="badge" data-badge="streak-14">
+            <span class="badge-name">14-day streak</span>
+            <span class="badge-need">Study on 14 days in a row</span>
+          </li>
+          <li class="badge" data-badge="weeks">
+            <span class="badge-name" data-weeks-badge>Weeks finished</span>
+            <span class="badge-need" data-weeks-need>Mark every day of a week done</span>
+          </li>
+          <li class="badge" data-badge="practice-1">
+            <span class="badge-name">First practice check</span>
+            <span class="badge-need">Pass 1 practice check</span>
+          </li>
+          <li class="badge" data-badge="practice-10">
+            <span class="badge-name">10 practice checks</span>
+            <span class="badge-need">Pass 10 practice checks</span>
+          </li>
+          <li class="badge" data-badge="practice-all">
+            <span class="badge-name">All practice checks</span>
+            <span class="badge-need">Pass all 36 practice checks</span>
+          </li>
+        </ul>
+      </section>
       <div class="backup-row">
         <button type="button" class="button button-quiet" data-export>Export progress</button>
         <label class="button button-quiet import-label">Import progress<input type="file" accept="application/json,.json" data-import></label>
@@ -134,6 +182,10 @@ ${items}
       <input id="lesson-search" data-lesson-search type="search" placeholder="Title or summary" autocomplete="off">
       <p class="quiet" data-search-empty hidden>No lessons match that search.</p>
     </div>
+    <section class="week-map" data-week-map>
+      <h2>Week map</h2>
+      <ol class="week-cards">${weekMap}</ol>
+    </section>
     <nav class="week-nav" aria-label="Weeks">${weekNav}</nav>
 ${sections}
     <p class="reset-row"><button type="button" class="text-button" data-reset-progress>Clear checkmarks in this browser</button></p>`;
@@ -219,7 +271,7 @@ ${lessonCheckHtml(lesson.day)}
     depth: 1,
     bodyAttrs: `data-page="lesson" data-day="${lesson.day}" data-total="90" data-unlocked="${unlockedThrough}"`,
     main: body,
-    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=12"></script>` : "",
+    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=13"></script>` : "",
   });
 }
 
@@ -258,7 +310,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=12"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=13"></script>`,
   });
 }
 
@@ -285,7 +337,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=12"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=13"></script>`,
   });
 }
 
@@ -314,7 +366,7 @@ function renderErrors(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="errors" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/errors.js?v=12"></script>`,
+    extraScripts: `  <script src="assets/errors.js?v=13"></script>`,
   });
 }
 
@@ -339,8 +391,8 @@ console.log(greeting);</textarea>
     depth: 0,
     bodyAttrs: `data-page="playground" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/ts/typescript.js?v=12"></script>
-  <script src="assets/playground.js?v=12"></script>`,
+    extraScripts: `  <script src="assets/ts/typescript.js?v=13"></script>
+  <script src="assets/playground.js?v=13"></script>`,
   });
 }
 

@@ -72,6 +72,11 @@ function main() {
   assert(index.includes("notes.html"), "the index should link to notes");
   assert(index.includes("data-lesson-search"), "the index should include lesson search");
   assert(index.includes("data-export"), "the index should include progress export");
+  assert(index.includes("data-week-map"), "the index should include the week map");
+  assert((index.match(/data-week="/g) || []).length === 13, "the week map should list 13 weeks");
+  assert(index.includes("data-badges"), "the index should include study badges");
+  assert(index.includes("data-badge=\"streak-3\""), "the index should include the streak badges");
+  assert(index.includes("data-badge=\"practice-all\""), "the index should include the practice badges");
   assert(day1.includes("data-copy"), "open lessons should include a copy button");
   assert(day1.includes("data-lesson-note"), "open lessons should include a notes box");
   assert(day1.includes("data-lesson-check"), "open lessons should include a concept check");

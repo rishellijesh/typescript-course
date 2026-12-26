@@ -18,11 +18,11 @@ The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is
 
 ## Look
 
-The site keeps the pixel-art logo. Day mode is a light blue and white course page. Night mode switches to a dark lesson workspace. The choice stays in the browser.
+The site keeps the pixel-art logo and Silkscreen headings. Buttons, cards, and progress bars use square corners and a chunky border. Day mode is a light blue and white course page. Night mode switches to a dark lesson workspace. The choice stays in the browser.
 
 ## Study
 
-Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Each code block has a copy button. Each open lesson has a notes box. The index can search lesson titles and summaries, including days that are still locked. Checkmarks, a study streak, lesson notes, practice scores, and private notes are stored in your browser. Export progress on the index writes those items to a file, and Import progress reads that file back. Clearing the site data, or switching browsers, clears them unless you have exported a copy.
+Read a lesson, type the examples (do not paste them), then try the exercise before opening the answer. Each code block has a copy button. Each open lesson has a notes box. The index can search lesson titles and summaries, including days that are still locked. The week map shows how many days in each week are marked done. Badges light up for a study streak, a finished week, and practice checks. Checkmarks, a study streak, lesson notes, practice scores, and private notes are stored in your browser. Export progress on the index writes those items to a file, and Import progress reads that file back. Clearing the site data, or switching browsers, clears them unless you have exported a copy.
 
 The later lessons are listed on the index so the shape of the course is visible. Their full text is left off the built site until that day unlocks. The markdown sources in [`lessons/`](lessons) are in this public repository, so reading ahead is possible on purpose. The lock is a pace, not a secret.
 
