@@ -64,6 +64,10 @@ function main() {
   assert(locked.includes("is-locked-page"), "the next lesson should explain that it is locked");
   assert(index.includes("TypeScript, slowly"), "index should render");
   assert(index.includes("assets/logo.png"), "the index should show the pixel logo");
+  assert(index.includes("data-coach"), "the index should include the mascot");
+  assert(index.includes("assets/mascot.png"), "the index should show the mascot image");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "mascot.png")), "the mascot image should be copied");
+  assert(day1.includes("data-coach"), "a lesson should include the mascot");
   assert(!index.includes("hero-logo"), "the index should not repeat the logo in the hero");
   assert(index.includes("brand-slowly"), "the brand should show slowly in its own size");
   assert(index.includes("data-theme-toggle"), "the index should include a night mode switch");
