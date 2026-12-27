@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=13">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=16">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -54,7 +54,18 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <script src="${prefix}assets/app.js?v=13"></script>
+  <aside class="coach" data-coach>
+    <div class="coach-bubble" role="status" aria-live="polite">
+      <p class="coach-name">Bit</p>
+      <p data-coach-line>Hi, I am Bit. One small lesson today is enough.</p>
+      <button type="button" class="text-button" data-coach-next>Another tip</button>
+    </div>
+    <button type="button" class="coach-mascot" data-coach-toggle aria-expanded="true" aria-label="Bit, the course mascot">
+      <img src="${prefix}assets/mascot.png" width="78" height="102" alt="">
+    </button>
+  </aside>
+  <script src="${prefix}assets/app.js?v=16"></script>
+  <script src="${prefix}assets/mascot.js?v=16"></script>
 ${extraScripts}
 </body>
 </html>
@@ -271,7 +282,7 @@ ${lessonCheckHtml(lesson.day)}
     depth: 1,
     bodyAttrs: `data-page="lesson" data-day="${lesson.day}" data-total="90" data-unlocked="${unlockedThrough}"`,
     main: body,
-    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=13"></script>` : "",
+    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=16"></script>` : "",
   });
 }
 
@@ -310,7 +321,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=13"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=16"></script>`,
   });
 }
 
@@ -337,7 +348,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=13"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=16"></script>`,
   });
 }
 
@@ -366,7 +377,7 @@ function renderErrors(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="errors" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/errors.js?v=13"></script>`,
+    extraScripts: `  <script src="assets/errors.js?v=16"></script>`,
   });
 }
 
@@ -391,8 +402,8 @@ console.log(greeting);</textarea>
     depth: 0,
     bodyAttrs: `data-page="playground" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/ts/typescript.js?v=13"></script>
-  <script src="assets/playground.js?v=13"></script>`,
+    extraScripts: `  <script src="assets/ts/typescript.js?v=16"></script>
+  <script src="assets/playground.js?v=16"></script>`,
   });
 }
 
@@ -428,7 +439,7 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets", "fonts"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png"]) {
+  for (const asset of ["styles.css", "app.js", "mascot.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png", "mascot.png"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
   copyCompiler(path.join(dist, "assets", "ts"));

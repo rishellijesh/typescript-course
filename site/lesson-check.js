@@ -1,3 +1,4 @@
+(() => {
 const STORAGE_KEY = "typescript-slowly-lesson-checks";
 
 function readDone() {
@@ -55,3 +56,4 @@ root.addEventListener("click", (event) => {
   done.add(check.day);
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...done].sort((a, b) => a - b)));
 });
+})();
