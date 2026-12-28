@@ -8,6 +8,59 @@ const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const site = path.join(root, "site");
 
+function mascotFace() {
+  return `<svg class="coach-face" viewBox="0 0 120 128" width="92" height="98" aria-hidden="true" focusable="false">
+        <path class="face-antenna face-antenna-line" d="M38 42 C32 30, 26 22, 32 12 C36 6, 44 10, 40 16 C36 22, 44 26, 40 36"/>
+        <path class="face-antenna face-antenna-line" d="M82 42 C88 30, 94 22, 88 12 C84 6, 76 10, 80 16 C84 22, 76 26, 80 36"/>
+        <path class="face-antenna" d="M38 42 C32 30, 26 22, 32 12 C36 6, 44 10, 40 16 C36 22, 44 26, 40 36"/>
+        <path class="face-antenna" d="M82 42 C88 30, 94 22, 88 12 C84 6, 76 10, 80 16 C84 22, 76 26, 80 36"/>
+        <path class="face-shell" d="M18 52 C18 28, 36 16, 60 16 C84 16, 102 28, 102 52 L102 96 C102 114, 84 124, 60 124 C36 124, 18 114, 18 96 Z"/>
+        <path class="face-shade" d="M84 24 C98 34, 102 48, 102 62 L102 96 C102 112, 88 122, 72 124 C88 116, 94 102, 94 88 L94 58 C94 44, 90 32, 84 24 Z"/>
+        <rect class="face-visor" x="30" y="46" width="60" height="42" rx="16"/>
+        <ellipse class="face-cheek" cx="42" cy="76" rx="5.2" ry="3.1"/>
+        <ellipse class="face-cheek" cx="78" cy="76" rx="5.2" ry="3.1"/>
+        <g class="eyes eyes-happy">
+          <path d="M38 64 Q46 54 54 64"/>
+          <path d="M66 64 Q74 54 82 64"/>
+        </g>
+        <g class="eyes eyes-open">
+          <circle cx="46" cy="62" r="4.6"/>
+          <circle cx="74" cy="62" r="4.6"/>
+          <circle class="face-glint" cx="47.6" cy="60.4" r="1.5"/>
+          <circle class="face-glint" cx="75.6" cy="60.4" r="1.5"/>
+        </g>
+        <g class="eyes eyes-soft">
+          <path d="M38 63 Q46 58 54 63"/>
+          <path d="M66 63 Q74 58 82 63"/>
+        </g>
+        <g class="eyes eyes-wink">
+          <path d="M38 64 Q46 54 54 64"/>
+          <path d="M66 63 H82"/>
+        </g>
+        <g class="eyes eyes-think">
+          <circle cx="48" cy="59" r="4.2"/>
+          <circle cx="76" cy="59" r="4.2"/>
+          <circle class="face-glint" cx="49.4" cy="57.6" r="1.3"/>
+          <circle class="face-glint" cx="77.4" cy="57.6" r="1.3"/>
+        </g>
+        <g class="eyes eyes-wow">
+          <circle cx="46" cy="62" r="5.6"/>
+          <circle cx="74" cy="62" r="5.6"/>
+          <circle class="face-glint" cx="48" cy="60" r="1.7"/>
+          <circle class="face-glint" cx="76" cy="60" r="1.7"/>
+        </g>
+        <g class="eyes eyes-blink">
+          <path d="M38 63 H54"/>
+          <path d="M66 63 H82"/>
+        </g>
+        <g class="mouth mouth-happy"><path d="M52 74 Q60 81 68 74"/></g>
+        <g class="mouth mouth-soft"><path d="M53 75 Q60 79 67 75"/></g>
+        <g class="mouth mouth-think"><path d="M54 76 H66"/></g>
+        <g class="mouth mouth-wow"><circle cx="60" cy="76" r="3.4"/></g>
+        <g class="mouth mouth-cheer"><path d="M47 72 Q60 88 73 72"/></g>
+      </svg>`;
+}
+
 function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = "" }) {
   const prefix = depth === 0 ? "" : "../";
   return `<!DOCTYPE html>
@@ -18,7 +71,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=17">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=18">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -54,19 +107,18 @@ ${main}
   <footer class="foot">
     <p>Ninety short lessons. The wording is original. Each day cites the handbook, the Deep Dive, or the books it is paced after.</p>
   </footer>
-  <aside class="coach" data-coach>
+  <aside class="coach" data-coach data-mood="happy">
     <div class="coach-bubble" role="status" aria-live="polite">
       <p class="coach-name">Bit</p>
       <p data-coach-line>Hi, I am Bit. One small lesson today is enough.</p>
       <button type="button" class="text-button" data-coach-next>Another tip</button>
     </div>
     <button type="button" class="coach-mascot" data-coach-toggle aria-expanded="true" aria-label="Bit, the course mascot">
-      <img class="mascot-day" src="${prefix}assets/mascot.png" width="92" height="92" alt="">
-      <img class="mascot-night" src="${prefix}assets/mascot-night.png" width="92" height="92" alt="">
+      ${mascotFace()}
     </button>
   </aside>
-  <script src="${prefix}assets/app.js?v=17"></script>
-  <script src="${prefix}assets/mascot.js?v=17"></script>
+  <script src="${prefix}assets/app.js?v=18"></script>
+  <script src="${prefix}assets/mascot.js?v=18"></script>
 ${extraScripts}
 </body>
 </html>
@@ -283,7 +335,7 @@ ${lessonCheckHtml(lesson.day)}
     depth: 1,
     bodyAttrs: `data-page="lesson" data-day="${lesson.day}" data-total="90" data-unlocked="${unlockedThrough}"`,
     main: body,
-    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=17"></script>` : "",
+    extraScripts: open ? `  <script src="../assets/lesson-check.js?v=18"></script>` : "",
   });
 }
 
@@ -322,7 +374,7 @@ function renderPractice(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="practice" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/practice.js?v=17"></script>`,
+    extraScripts: `  <script src="assets/practice.js?v=18"></script>`,
   });
 }
 
@@ -349,7 +401,7 @@ function renderNotes(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="notes" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/notes.js?v=17"></script>`,
+    extraScripts: `  <script src="assets/notes.js?v=18"></script>`,
   });
 }
 
@@ -378,7 +430,7 @@ function renderErrors(unlockedThrough) {
     depth: 0,
     bodyAttrs: `data-page="errors" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/errors.js?v=17"></script>`,
+    extraScripts: `  <script src="assets/errors.js?v=18"></script>`,
   });
 }
 
@@ -403,8 +455,8 @@ console.log(greeting);</textarea>
     depth: 0,
     bodyAttrs: `data-page="playground" data-total="90" data-unlocked="${unlockedThrough}"`,
     main,
-    extraScripts: `  <script src="assets/ts/typescript.js?v=17"></script>
-  <script src="assets/playground.js?v=17"></script>`,
+    extraScripts: `  <script src="assets/ts/typescript.js?v=18"></script>
+  <script src="assets/playground.js?v=18"></script>`,
   });
 }
 
@@ -440,7 +492,7 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets", "fonts"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "mascot.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png", "mascot.png", "mascot-night.png"]) {
+  for (const asset of ["styles.css", "app.js", "mascot.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
   copyCompiler(path.join(dist, "assets", "ts"));
