@@ -171,6 +171,7 @@ function renderCoach() {
   if (line) line.textContent = cheer || lines[lineIndex] || "";
   const open = coachOpen();
   root.classList.toggle("is-closed", !open);
+  root.classList.toggle("is-cheer", Boolean(cheer));
   const toggle = root.querySelector("[data-coach-toggle]");
   if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
 }

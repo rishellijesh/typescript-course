@@ -900,8 +900,31 @@ textarea {
 
 .coach-mascot img {
   display: block;
-  width: 78px;
+  width: 92px;
   height: auto;
+  image-rendering: auto;
+  transform-origin: 50% 80%;
+  animation: bit-bob 2.6s ease-in-out infinite;
+}
+
+.coach-mascot .mascot-night { display: none; }
+
+html[data-theme="night"] .coach-mascot .mascot-day { display: none; }
+
+html[data-theme="night"] .coach-mascot .mascot-night { display: block; }
+
+.coach.is-cheer .coach-mascot img {
+  animation: bit-cheer 0.7s ease-in-out 2;
+}
+
+@keyframes bit-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes bit-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-12px) scale(1.06); }
 }
 
 .coach.is-closed .coach-bubble { display: none; }
@@ -909,8 +932,9 @@ textarea {
 body { padding-bottom: 7.5rem; }
 
 @media (max-width: 640px) {
-  .coach { right: 0.5rem; bottom: 0.5rem; width: min(14.5rem, calc(100vw - 1rem)); }
+  .coach { right: 0.45rem; bottom: 0.45rem; width: min(13.5rem, calc(100vw - 0.9rem)); }
   .coach-mascot img { width: 64px; }
+  body { padding-bottom: 6.5rem; }
   .week-cards, .badge-list { grid-template-columns: 1fr; }
   .day a { grid-template-columns: 2.2rem 1fr; }
   .state { grid-column: 2; }
@@ -932,4 +956,5 @@ body { padding-bottom: 7.5rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .coach-mascot img { animation: none; }
 }
