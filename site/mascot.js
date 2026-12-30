@@ -167,9 +167,23 @@ const FACE_MOODS = ["happy", "open", "think", "wink", "wow", "soft"];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let moodIndex = 0;
 
+function faceFile(night, mood) {
+  const base = night ? "mascot-night" : "mascot";
+  return mood === "happy" ? `${base}.png` : `${base}-${mood}.png`;
+}
+
+function showFace(mood) {
+  const day = document.querySelector("[data-mascot-day]");
+  const night = document.querySelector("[data-mascot-night]");
+  if (day) day.src = day.src.replace(/mascot(?:-[a-z]+)?\.png(?:\?.*)?$/, faceFile(false, mood));
+  if (night) night.src = night.src.replace(/mascot-night(?:-[a-z]+)?\.png(?:\?.*)?$/, faceFile(true, mood));
+}
+
 function setMood(mood) {
   const root = document.querySelector("[data-coach]");
-  if (root) root.dataset.mood = mood;
+  if (!root) return;
+  root.dataset.mood = mood;
+  if (!root.classList.contains("is-blink")) showFace(mood);
 }
 
 function nextMood() {
@@ -181,7 +195,11 @@ function blinkOnce() {
   const root = document.querySelector("[data-coach]");
   if (!root || reduceMotion.matches || cheering) return;
   root.classList.add("is-blink");
-  window.setTimeout(() => root.classList.remove("is-blink"), 160);
+  showFace("blink");
+  window.setTimeout(() => {
+    root.classList.remove("is-blink");
+    showFace(root.dataset.mood || "happy");
+  }, 160);
 }
 
 function startFace() {
