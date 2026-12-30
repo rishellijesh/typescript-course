@@ -161,6 +161,79 @@ function setCoachOpen(open) {
 
 let lineIndex = 0;
 let cheer = "";
+let cheering = false;
+
+const FACE_MOODS = ["wink", "think", "wow", "soft", "cheer"];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let moodIndex = 0;
+let emoteTimer = 0;
+
+function faceFile(night, mood) {
+  const base = night ? "mascot-night" : "mascot";
+  return mood === "happy" ? `${base}.png` : `${base}-${mood}.png`;
+}
+
+function showFace(mood) {
+  const day = document.querySelector("[data-mascot-day]");
+  const night = document.querySelector("[data-mascot-night]");
+  if (day) day.src = day.src.replace(/mascot(?:-[a-z]+)?\.png(?:\?.*)?$/, faceFile(false, mood));
+  if (night) night.src = night.src.replace(/mascot-night(?:-[a-z]+)?\.png(?:\?.*)?$/, faceFile(true, mood));
+}
+
+function setMood(mood) {
+  const root = document.querySelector("[data-coach]");
+  if (!root) return;
+  root.dataset.mood = mood;
+  if (!root.classList.contains("is-blink")) showFace(mood);
+}
+
+function restFace() {
+  if (cheering) setMood("cheer");
+  else setMood("happy");
+}
+
+function emoteOnce(mood) {
+  if (reduceMotion.matches || cheering) return;
+  window.clearTimeout(emoteTimer);
+  setMood(mood);
+  emoteTimer = window.setTimeout(restFace, 1400);
+}
+
+function nextEmote() {
+  const mood = FACE_MOODS[moodIndex % FACE_MOODS.length];
+  moodIndex += 1;
+  emoteOnce(mood);
+}
+
+function blinkOnce() {
+  const root = document.querySelector("[data-coach]");
+  if (!root || reduceMotion.matches) return;
+  root.classList.add("is-blink");
+  showFace("blink");
+  window.setTimeout(() => {
+    root.classList.remove("is-blink");
+    showFace(root.dataset.mood || "happy");
+  }, 160);
+}
+
+function startFace() {
+  setMood("happy");
+  if (reduceMotion.matches) return;
+  const loopBlink = () => {
+    window.setTimeout(() => {
+      blinkOnce();
+      loopBlink();
+    }, 2800 + Math.floor(Math.random() * 1600));
+  };
+  const loopEmote = () => {
+    window.setTimeout(() => {
+      if (!cheering) nextEmote();
+      loopEmote();
+    }, 6400);
+  };
+  loopBlink();
+  loopEmote();
+}
 
 function renderCoach() {
   const root = document.querySelector("[data-coach]");
@@ -171,7 +244,9 @@ function renderCoach() {
   if (line) line.textContent = cheer || lines[lineIndex] || "";
   const open = coachOpen();
   root.classList.toggle("is-closed", !open);
-  root.classList.toggle("is-cheer", Boolean(cheer));
+  root.classList.toggle("is-cheer", cheering);
+  if (cheering) setMood("cheer");
+  else if (root.dataset.mood === "cheer") setMood("happy");
   const toggle = root.querySelector("[data-coach-toggle]");
   if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
 }
@@ -187,7 +262,9 @@ document.addEventListener("click", (event) => {
   const next = event.target.closest("[data-coach-next]");
   if (next) {
     cheer = "";
+    cheering = false;
     lineIndex += 1;
+    nextEmote();
     renderCoach();
     return;
   }
@@ -197,14 +274,17 @@ document.addEventListener("click", (event) => {
     const day = Number(document.body.dataset.day || "0");
     window.setTimeout(() => {
       const marked = readDone().has(day);
+      cheering = marked;
       cheer = marked
         ? "Day marked. Nice work. Stop here if you want. Tomorrow can be the next idea."
         : "Checkmark cleared. You can mark the day again when you are ready.";
       setCoachOpen(true);
       renderCoach();
+      if (!marked) emoteOnce("soft");
     }, 0);
   }
 });
 
 renderCoach();
+startFace();
 })();
