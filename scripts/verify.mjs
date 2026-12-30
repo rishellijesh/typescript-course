@@ -66,9 +66,13 @@ function main() {
   assert(index.includes("assets/logo.png"), "the index should show the pixel logo");
   assert(index.includes("data-coach"), "the index should include the mascot");
   assert(index.includes("assets/mascot.png"), "the index should show the mascot image");
-  assert(fs.existsSync(path.join(root, "dist", "assets", "mascot.png")), "the mascot image should be copied");
   assert(index.includes("assets/mascot-night.png"), "the index should include the night mascot");
+  assert(index.includes("mascot-ts"), "Bit should wear the TypeScript badge");
+  assert(index.includes('data-mood="happy"'), "Bit should start with a happy face");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "mascot.png")), "the mascot image should be copied");
   assert(fs.existsSync(path.join(root, "dist", "assets", "mascot-night.png")), "the night mascot image should be copied");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "mascot-blink.png")), "the blink frame should be copied");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "mascot-wow.png")), "an expression frame should be copied");
   assert(day1.includes("data-coach"), "a lesson should include the mascot");
   assert(!index.includes("hero-logo"), "the index should not repeat the logo in the hero");
   assert(index.includes("brand-slowly"), "the brand should show slowly in its own size");
