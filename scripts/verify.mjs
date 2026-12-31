@@ -69,6 +69,9 @@ function main() {
   assert(fs.existsSync(path.join(root, "dist", "assets", "mascot.png")), "the mascot image should be copied");
   assert(index.includes("assets/mascot-night.png"), "the index should include the night mascot");
   assert(index.includes("mascot-ts"), "Bit should wear the TypeScript badge");
+  const styles = fs.readFileSync(path.join(root, "dist", "assets", "styles.css"), "utf8");
+  assert(styles.includes('html[data-theme="night"] .mascot-ts'), "the night TS badge should turn yellow");
+  assert(styles.includes("background: #dfa924"), "the night TS badge should use Bit's yellow");
   assert(index.includes('data-mood="happy"'), "Bit should start with the original happy face");
   assert(fs.existsSync(path.join(root, "dist", "assets", "mascot-night.png")), "the night mascot image should be copied");
   assert(fs.existsSync(path.join(root, "dist", "assets", "mascot-blink.png")), "the blink frame should be copied");
