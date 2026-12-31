@@ -931,6 +931,11 @@ html[data-theme="night"] .coach-mascot .mascot-night { display: block; }
   pointer-events: none;
 }
 
+html[data-theme="night"] .mascot-ts {
+  background: #dfa924;
+  color: #1c1810;
+}
+
 .coach.is-closed .coach-bubble { display: none; }
 
 body { padding-bottom: 7.5rem; }

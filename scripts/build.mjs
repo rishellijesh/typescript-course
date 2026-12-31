@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=20">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=21">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
