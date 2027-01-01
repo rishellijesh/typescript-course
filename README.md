@@ -18,7 +18,7 @@ The [notes page](https://rishellijesh.github.io/typescript-course/notes.html) is
 
 ## Look
 
-Bit, a small robot head, sits in the corner and gives a lesson tip or a short pep talk. The head stays still. His eyes blink, and his face changes expression for a moment before returning to the original smile. A TS badge sits on the white forehead above the face. In night mode Bit turns black with a yellow face, and the TS badge turns yellow too. Click Bit to hide the bubble, and use Another tip for the next line. The site keeps the pixel-art logo and Silkscreen headings. Buttons, cards, and progress bars use square corners and a chunky border. Day mode is a light blue and white course page. Night mode switches to a dark lesson workspace. The choice stays in the browser.
+The page background holds short TypeScript commands, tips, tricks, and jokes. On a wide screen they sit in the side margins. On a narrower screen one line sits under the header. Bit, a small robot head, sits in the corner and gives a lesson tip or a short pep talk. The head stays still. His eyes blink, and his face changes expression for a moment before returning to the original smile. A TS badge sits on the white forehead above the face. In night mode Bit turns black with a yellow face, and the TS badge turns yellow too. Click Bit to hide the bubble, and use Another tip for the next line. The site keeps the pixel-art logo and Silkscreen headings. Buttons, cards, and progress bars use square corners and a chunky border. Day mode is a light blue and white course page. Night mode switches to a dark lesson workspace. The choice stays in the browser.
 
 ## Study
 

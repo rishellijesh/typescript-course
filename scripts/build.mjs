@@ -18,7 +18,7 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="${prefix}assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/styles.css?v=21">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=22">
   <script>
     try {
       if (localStorage.getItem("typescript-slowly-theme") === "night") {
@@ -48,6 +48,19 @@ function pageShell({ title, description, depth, bodyAttrs, main, extraScripts = 
       </div>
     </div>
   </header>
+  <div class="margin-notes" data-margin-notes aria-hidden="true">
+    <div class="margin-col margin-left">
+      <article class="margin-note" data-margin-slot data-kind="command"><p class="margin-label" data-margin-label>Command</p><p data-margin-text>tsc --init writes a starter tsconfig.json.</p></article>
+      <article class="margin-note" data-margin-slot data-kind="tip"><p class="margin-label" data-margin-label>Tip</p><p data-margin-text>unknown makes you check the value. any turns the checker off.</p></article>
+      <article class="margin-note" data-margin-slot data-kind="joke"><p class="margin-label" data-margin-label>Joke</p><p data-margin-text>JavaScript walked into a bar. TypeScript asked to see the menu first.</p></article>
+    </div>
+    <div class="margin-col margin-right">
+      <article class="margin-note" data-margin-slot data-kind="command"><p class="margin-label" data-margin-label>Command</p><p data-margin-text>tsc --noEmit checks the types and writes no JavaScript.</p></article>
+      <article class="margin-note" data-margin-slot data-kind="trick"><p class="margin-label" data-margin-label>Trick</p><p data-margin-text>Narrow a union before you use it. typeof or in tells the checker which branch you are on.</p></article>
+      <article class="margin-note" data-margin-slot data-kind="joke"><p class="margin-label" data-margin-label>Joke</p><p data-margin-text>I used any. The checker took the day off.</p></article>
+    </div>
+  </div>
+  <p class="margin-strip" data-margin-strip aria-hidden="true">Command: tsc --init writes a starter tsconfig.json.</p>
   <main id="main">
 ${main}
   </main>
@@ -68,6 +81,7 @@ ${main}
   </aside>
   <script src="${prefix}assets/app.js?v=17"></script>
   <script src="${prefix}assets/mascot.js?v=20"></script>
+  <script src="${prefix}assets/margin.js?v=1"></script>
 ${extraScripts}
 </body>
 </html>
@@ -441,7 +455,7 @@ function main() {
   resetDir(dist);
   fs.mkdirSync(path.join(dist, "assets", "fonts"), { recursive: true });
   fs.mkdirSync(path.join(dist, "day"), { recursive: true });
-  for (const asset of ["styles.css", "app.js", "mascot.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png", "mascot.png", "mascot-night.png", "mascot-blink.png", "mascot-night-blink.png", "mascot-wink.png", "mascot-night-wink.png", "mascot-think.png", "mascot-night-think.png", "mascot-wow.png", "mascot-night-wow.png", "mascot-cheer.png", "mascot-night-cheer.png", "mascot-soft.png", "mascot-night-soft.png"]) {
+  for (const asset of ["styles.css", "app.js", "mascot.js", "margin.js", "practice.js", "notes.js", "lesson-check.js", "errors.js", "playground.js", "logo.png", "favicon.png", "mascot.png", "mascot-night.png", "mascot-blink.png", "mascot-night-blink.png", "mascot-wink.png", "mascot-night-wink.png", "mascot-think.png", "mascot-night-think.png", "mascot-wow.png", "mascot-night-wow.png", "mascot-cheer.png", "mascot-night-cheer.png", "mascot-soft.png", "mascot-night-soft.png"]) {
     fs.copyFileSync(path.join(site, asset), path.join(dist, "assets", asset));
   }
   copyCompiler(path.join(dist, "assets", "ts"));
