@@ -80,6 +80,12 @@ function main() {
   assert(!index.includes("hero-logo"), "the index should not repeat the logo in the hero");
   assert(index.includes("brand-slowly"), "the brand should show slowly in its own size");
   assert(index.includes("data-theme-toggle"), "the index should include a night mode switch");
+  assert(index.includes("data-margin-notes"), "the index should include background TypeScript notes");
+  assert(index.includes("tsc --noEmit"), "the background notes should include a TypeScript command");
+  assert(index.includes("The checker took the day off"), "the background notes should include a TypeScript joke");
+  assert(fs.existsSync(path.join(root, "dist", "assets", "margin.js")), "the background notes script should be copied");
+  assert(styles.includes(".margin-note"), "the background notes should be styled");
+  assert(day1.includes("data-margin-notes"), "a lesson should include the background notes");
   assert(index.includes("assets/favicon.png"), "the site should use the pixel favicon");
   assert(index.includes("practice.html"), "the index should link to practice");
   assert(index.includes("notes.html"), "the index should link to notes");
